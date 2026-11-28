@@ -1,0 +1,63 @@
+23:00:44 candidate itsmlab.local/lab6-candidate:e8f1afcffd5c, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+23:00:44 config: SLO window 28d; availability 0.995 (max burn 10); latency 0.99 under 0.3s (max burn 10); min_requests 150; interval 5s; timeout 170s; shadow nginx with min_requests 150; steps 10 50 % for 45 20 s
+23:00:44 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+23:00:44 gate: availability bad share > 0.05 or latency bad share > 0.1 fails a step
+23:00:44 action [read-only] read SLO objectives, gate thresholds and canary plan from deploy.config.yaml
+23:00:44 weights now 100 0 0
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreate 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreated 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Starting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Started 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Waiting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Healthy 
+23:00:45 svcdesk-canary runs itsmlab.local/lab6-candidate:e8f1afcffd5c
+23:00:45 action [closed-loop] start svcdesk-canary with candidate at weight 0
+23:00:45 weights now 0 0 100
+23:00:45 action [closed-loop] route users through nginx stable proxy and mirror searches to the candidate
+23:00:50 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+23:00:50 shadow: 5s, searches=0, recent=0, 5xx=0, slow=0, stable recent=598.5598559855986
+23:00:56 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+23:00:56 shadow: 11s, searches=169, recent=0, 5xx=0, slow=0, stable recent=601.5
+23:01:01 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:01 shadow: 16s, searches=369, recent=456.0284, 5xx=0, slow=0, stable recent=601.5
+23:01:06 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:06 shadow: 21s, searches=568, recent=597.7916, 5xx=2.2916, slow=0, stable recent=601.5601560156016
+23:01:06 shadow passed after 21s and 568 candidate searches; direct exposure may begin
+23:01:06 weights now 90 10 0
+23:01:06 action [closed-loop] set weights 90/10/0 for canary step 1
+23:01:06 action [read-only] query canary search counter at start of step 1
+23:01:11 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:11 step 1 at 10%: 5s, step searches=200, recent=598.5, 5xx=3, slow=0, stable recent=600
+23:01:16 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:16 step 1 at 10%: 10s, step searches=271, recent=406.5, 5xx=1.5, slow=0, stable recent=570
+23:01:22 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:22 step 1 at 10%: 16s, step searches=291, recent=136.5, 5xx=0, slow=0, stable recent=541.608321664333
+23:01:27 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:27 step 1 at 10%: 21s, step searches=311, recent=60.006000600060005, 5xx=0, slow=0, stable recent=537.053705370537
+23:01:32 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:32 step 1 at 10%: 26s, step searches=331, recent=60.006000600060005, 5xx=0, slow=0, stable recent=538.4461553844616
+23:01:37 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:37 step 1 at 10%: 31s, step searches=351, recent=60.006000600060005, 5xx=0, slow=0, stable recent=541.5
+23:01:42 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:42 step 1 at 10%: 36s, step searches=371, recent=60.006000600060005, 5xx=0, slow=0, stable recent=540
+23:01:47 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:47 step 1 at 10%: 41s, step searches=391, recent=60, 5xx=0, slow=0, stable recent=540
+23:01:53 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:53 step 1 at 10%: 47s, step searches=411, recent=59.99400059994001, 5xx=0, slow=0, stable recent=541.608321664333
+23:01:53 step 1 passed after 47s and 411 canary searches
+23:01:53 weights now 50 50 0
+23:01:53 action [closed-loop] set weights 50/50/0 for canary step 2
+23:01:53 action [read-only] query canary search counter at start of step 2
+23:01:58 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:01:58 step 2 at 50%: 5s, step searches=35, recent=82.50825082508251, 5xx=0, slow=0, stable recent=540.0540054005401
+23:02:03 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:02:03 step 2 at 50%: 10s, step searches=135, recent=202.52025202520252, 5xx=0, slow=0, stable recent=493.5
+23:02:08 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:02:08 step 2 at 50%: 15s, step searches=234, recent=298.5, 5xx=0, slow=0, stable recent=376.5
+23:02:13 action [read-only] read canary 15s searches, 5xx, fast bucket and stable searches from Prometheus
+23:02:13 step 2 at 50%: 20s, step searches=335, recent=299.97000299970006, 5xx=1.4998500149985001, slow=0, stable recent=301.4698530146985
+23:02:13 step 2 passed after 20s and 335 canary searches
+23:02:13 weights now 0 100 0
+23:02:13 action [closed-loop] set weights 0/100/0 and promote after shadow and all configured steps passed
+23:02:14 record: /tmp/itsmlab6-wklfe1yh/run-2-rc.2/record/CHANGE.md
+23:02:14 outcome: promoted - all 2 canary steps met their minimum duration and requests without breaching either SLO threshold (90 s)

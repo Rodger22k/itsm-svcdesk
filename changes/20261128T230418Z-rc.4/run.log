@@ -1,0 +1,27 @@
+23:04:18 candidate itsmlab.local/lab6-candidate:fd02c7bd5815, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+23:04:18 config: SLO window 28d; availability 0.995 (max burn 10); latency 0.99 under 0.3s (max burn 10); min_requests 150; interval 5s; timeout 170s; shadow nginx with min_requests 150; steps 10 50 % for 45 20 s
+23:04:18 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+23:04:18 gate: availability bad share > 0.05 or latency bad share > 0.1 fails a step
+23:04:18 action [read-only] read SLO objectives, gate thresholds and canary plan from deploy.config.yaml
+23:04:18 weights now 100 0 0
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreate 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreated 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Starting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Started 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Waiting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Healthy 
+23:04:19 svcdesk-canary runs itsmlab.local/lab6-candidate:fd02c7bd5815
+23:04:19 action [closed-loop] start svcdesk-canary with candidate at weight 0
+23:04:19 weights now 0 0 100
+23:04:19 action [closed-loop] route users through nginx stable proxy and mirror searches to the candidate
+23:04:24 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+23:04:24 shadow: 5s, searches=0, recent=0, 5xx=0, slow=0, stable recent=601.5601560156016
+23:04:30 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+23:04:30 shadow: 11s, searches=198, recent=0, 5xx=0, slow=0, stable recent=601.5601560156016
+23:04:35 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+23:04:35 shadow: 16s, searches=398, recent=429.48, 5xx=212.59260000000003, slow=0, stable recent=600
+23:04:35 gate failed: shadow availability: 212.59260000000003 / 429.48 candidate searches = 0.495 > 0.05
+23:04:35 weights now 100 0 0
+23:04:35 action [closed-loop] set weights 100/0/0 and roll back: shadow availability: 212.59260000000003 / 429.48 candidate searches = 0.495 > 0.05
+23:04:35 record: /tmp/itsmlab6-wklfe1yh/run-4-rc.4/record/CHANGE.md
+23:04:35 outcome: rolled-back - shadow availability: 212.59260000000003 / 429.48 candidate searches = 0.495 > 0.05 (17 s)

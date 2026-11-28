@@ -1,0 +1,25 @@
+23:03:10 candidate itsmlab.local/lab6-candidate:c92f94163f6b, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+23:03:10 config: SLO window 28d; availability 0.995 (max burn 10); latency 0.99 under 0.3s (max burn 10); min_requests 150; interval 5s; timeout 170s; shadow nginx with min_requests 150; steps 10 50 % for 45 20 s
+23:03:10 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+23:03:10 gate: availability bad share > 0.05 or latency bad share > 0.1 fails a step
+23:03:10 action [read-only] read SLO objectives, gate thresholds and canary plan from deploy.config.yaml
+23:03:10 weights now 100 0 0
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreate 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreated 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Starting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Started 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Waiting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Healthy 
+23:03:11 svcdesk-canary runs itsmlab.local/lab6-candidate:c92f94163f6b
+23:03:11 action [closed-loop] start svcdesk-canary with candidate at weight 0
+23:03:11 weights now 0 0 100
+23:03:11 action [closed-loop] route users through nginx stable proxy and mirror searches to the candidate
+23:03:16 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+23:03:16 shadow: 5s, searches=46, recent=0, 5xx=0, slow=0, stable recent=600.0600060006001
+23:03:22 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+23:03:22 shadow: 11s, searches=248, recent=257.9767953590718, 5xx=0, slow=113.5703141, stable recent=601.5
+23:03:22 gate failed: shadow latency: 113.5703141 / 257.9767953590718 candidate searches = 0.4402346108 > 0.1
+23:03:22 weights now 100 0 0
+23:03:22 action [closed-loop] set weights 100/0/0 and roll back: shadow latency: 113.5703141 / 257.9767953590718 candidate searches = 0.4402346108 > 0.1
+23:03:22 record: /tmp/itsmlab6-wklfe1yh/run-3-rc.3/record/CHANGE.md
+23:03:22 outcome: rolled-back - shadow latency: 113.5703141 / 257.9767953590718 candidate searches = 0.4402346108 > 0.1 (12 s)

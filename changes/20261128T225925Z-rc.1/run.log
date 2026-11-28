@@ -1,0 +1,29 @@
+22:59:26 candidate itsmlab.local/lab6-candidate:987d4a3b810f, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+22:59:26 config: SLO window 28d; availability 0.995 (max burn 10); latency 0.99 under 0.3s (max burn 10); min_requests 150; interval 5s; timeout 170s; shadow nginx with min_requests 150; steps 10 50 % for 45 20 s
+22:59:26 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+22:59:26 gate: availability bad share > 0.05 or latency bad share > 0.1 fails a step
+22:59:26 action [read-only] read SLO objectives, gate thresholds and canary plan from deploy.config.yaml
+22:59:26 weights now 100 0 0
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreate 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreated 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Starting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Started 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Waiting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Healthy 
+22:59:27 svcdesk-canary runs itsmlab.local/lab6-candidate:987d4a3b810f
+22:59:27 action [closed-loop] start svcdesk-canary with candidate at weight 0
+22:59:27 weights now 0 0 100
+22:59:27 action [closed-loop] route users through nginx stable proxy and mirror searches to the candidate
+22:59:32 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+22:59:32 shadow: 5s, searches=12, recent=0, 5xx=0, slow=0, stable recent=598.5598559855986
+22:59:37 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+22:59:37 shadow: 10s, searches=40, recent=52.01199999999999, 5xx=0, slow=0, stable recent=598.5
+22:59:43 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+22:59:43 shadow: 16s, searches=40, recent=42, 5xx=0, slow=0, stable recent=597
+22:59:48 action [read-only] read shadowed canary searches, 5xx, fast bucket and stable searches from Prometheus
+22:59:48 shadow: 21s, searches=40, recent=0, 5xx=0, slow=0, stable recent=601.5601560156016
+22:59:48 gate failed: shadow missing completions: 0 candidate searches in 15s vs 601.5601560156016 stable searches
+22:59:48 weights now 100 0 0
+22:59:48 action [closed-loop] set weights 100/0/0 and roll back: shadow missing completions: 0 candidate searches in 15s vs 601.5601560156016 stable searches
+22:59:48 record: /tmp/itsmlab6-wklfe1yh/run-1-rc.1/record/CHANGE.md
+22:59:48 outcome: rolled-back - shadow missing completions: 0 candidate searches in 15s vs 601.5601560156016 stable searches (23 s)
